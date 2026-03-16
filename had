@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коммерческое предложение — логотип для студии массажа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090909;
+      --bg-soft: #111111;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.09);
+      --line: rgba(255,255,255,0.12);
+      --text: #f7f7f5;
+      --muted: rgba(255,255,255,0.68);
+      --accent: #ffffff;
+      --accent-dark: #0e0e0e;
+      --glow: 0 20px 60px rgba(255,255,255,0.08);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --maxw: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 28%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.06), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(255,255,255,0.05), transparent 30%),
+        linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .noise,
+    .grid,
+    .blur {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+    }
+
+    .blur::before,
+    .blur::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(100px);
+      opacity: 0.18;
+      background: white;
+      animation: float 14s ease-in-out infinite;
+    }
+
+    .blur::before {
+      width: 280px;
+      height: 280px;
+      top: 8%;
+      left: -60px;
+    }
+
+    .blur::after {
+      width: 360px;
+      height: 360px;
+      right: -120px;
+      bottom: 8%;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-20px) translateX(16px); }
+    }
+
+    @keyframes premiumPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes softFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+      50% { transform: translateY(-20px) translateX(16px); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 0 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--glow);
+      font-size: 14px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a,
+    .button,
+    .button-ghost {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      transition: 0.25s ease;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .nav a:hover,
+    .button-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+      padding: 18px 0 26px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .section-card,
+    .package,
+    .mini-card,
+    .cta-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-main {
+      padding: 34px;
+      min-height: 560px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -90px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: radial-gradient(circle at center, rgba(255,255,255,0.12), transparent 65%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      max-width: 850px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 22px 0 0;
+      max-width: 740px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      min-height: 120px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .mini-card span {
+      display: block;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button {
+      color: var(--accent-dark);
+      background: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 12px 34px rgba(255,255,255,0.14);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #ececec;
+    }
+
+    .hero-side {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-title {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .client-name {
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin: 0 0 6px;
+      font-weight: 800;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .list-item {
+      display: grid;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .list-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .list-item strong {
+      font-size: 17px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .section {
+      padding: 42px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .section-card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+    }
+
+    .section-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .section-card p {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .package {
+      padding: 24px;
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .package:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.2);
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    }
+
+    .package.featured {
+      border-color: rgba(255,255,255,0.38);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.07));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06) inset,
+        0 24px 80px rgba(255,255,255,0.10),
+        0 0 80px rgba(255,255,255,0.08);
+    }
+
+    .package.featured::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 26px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08), rgba(255,255,255,0.32));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .package.featured::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      right: -70px;
+      top: -70px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 35%, transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+      animation: premiumPulse 4.8s ease-in-out infinite;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .package h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .price {
+      font-size: 54px;
+      line-height: 1;
+      letter-spacing: -0.07em;
+      font-weight: 800;
+      margin: 18px 0 8px;
+    }
+
+    .price small {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: normal;
+      margin-left: 6px;
+    }
+
+    .package-desc {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      min-height: 74px;
+    }
+
+    .features {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .features li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .features li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #fff;
+      opacity: 0.9;
+      font-size: 18px;
+    }
+
+    .package-footer {
+      padding: 30px 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .package {
+      will-change: transform, box-shadow, border-color;
+    }
+
+    .package:hover {
+      animation: softFloat 2.2s ease-in-out infinite;
+    }
+
+    .section-card,
+    .step,
+    .mini-card,
+    .list-item,
+    .cta-card,
+    .hero-main,
+    .hero-side {
+      transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+      will-change: transform;
+    }
+
+    .section-card:hover,
+    .step:hover,
+    .mini-card:hover,
+    .list-item:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.16);
+    }
+
+    .scrolled .hero-main,
+    .scrolled .hero-side {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .packages,
+      .terms,
+      .project-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-block {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 18px; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .hero-main,
+      .hero-side,
+      .section-card,
+      .package,
+      .cta-card,
+      .mini-card,
+      .step { padding: 20px; }
+      .price { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="grid"></div>
+  <div class="blur"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">DP</div>
+        <div>Коммерческое предложение</div>
+      </div>
+      <nav class="nav">
+        <a href="#project">Проект</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#terms">Условия</a>
+        <a href="#contact">Связь</a>
+      </nav>
+    </header>
+
+    <section class="hero reveal">
+      <div class="hero-main">
+        <div class="eyebrow">Разработка логотипа • массажный салон • 2026</div>
+        <h1>Логотип, который будет не просто красивым, а рабочим инструментом для продвижения бизнеса</h1>
+        <p>
+          На основе вашего брифа я подготовил коммерческое предложение по разработке логотипа для студии массажа.
+          Основная задача проекта — создать современный, чистый и запоминающийся знак, который будет уверенно работать
+          на вывеске, указателях и сайте, формируя цельный образ бренда.
+        </p>
+
+        <div class="hero-points">
+          <div class="mini-card">
+            <strong>Фокус проекта</strong>
+            <span>Женская аудитория и современная эстетика</span>
+          </div>
+          <div class="mini-card">
+            <strong>Визуальный вектор</strong>
+            <span>Тело, стройность, чёрно-белая гамма</span>
+          </div>
+          <div class="mini-card">
+            <strong>Срок запуска</strong>
+            <span>Готовность до апреля</span>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <aside class="hero-side" id="project">
+        <div>
+          <div class="side-title">Клиент</div>
+          <h2 class="client-name">Светлана Паюсова</h2>
+          <div class="section-sub">Студия массажа Паюсовой Светланы</div>
+        </div>
+
+        <div class="list">
+          <div class="list-item">
+            <span>Услуги</span>
+            <strong>Массаж</strong>
+          </div>
+          <div class="list-item">
+            <span>Целевая аудитория</span>
+            <strong>Женщины</strong>
+          </div>
+          <div class="list-item">
+            <span>Позиционирование</span>
+            <strong>Современный салон</strong>
+          </div>
+          <div class="list-item">
+            <span>Ассоциации</span>
+            <strong>Тело, стройность, пластика, визуальная лёгкость</strong>
+          </div>
+          <div class="list-item">
+            <span>Использование логотипа</span>
+            <strong>Вывеска, указатели, сайт</strong>
+          </div>
+          <div class="list-item">
+            <span>Главная цель</span>
+            <strong>Рабочий инструмент для продвижения бизнеса</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head">
+        <div>
+          <h2>Что закладывается в работу</h2>
+        </div>
+        <div class="section-sub">
+          Разработка ведётся не как создание случайной красивой картинки, а как проектирование визуального решения,
+          которое поможет бренду выглядеть профессионально и последовательно на всех основных носителях.
+        </div>
+      </div>
+
+      <div class="project-grid reveal">
+        <div class="section-card">
+          <strong>Подход</strong>
+          <p>Анализ задачи, подбор визуального направления и создание логотипа под реальные бизнес-цели</p>
+        </div>
+        <div class="section-card">
+          <strong>Стиль</strong>
+          <p>Современный, лаконичный, эстетичный образ без визуального шума</p>
+        </div>
+        <div class="section-card">
+          <strong>Практичность</strong>
+          <p>Адаптация логотипа под вывеску, указатели, сайт и цифровые носители</p>
+        </div>
+        <div class="section-card">
+          <strong>Результат</strong>
+          <p>Узнаваемый логотип, который усиливает восприятие бренда и помогает продвижению</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="packages">
+      <div class="section-head">
+        <div>
+          <h2>Варианты сотрудничества</h2>
+        </div>
+        <div class="section-sub">
+          Ниже — три формата работы в реальном рыночном диапазоне для разработки логотипа частным дизайнером в России.
+          Вы можете выбрать пакет в зависимости от глубины проработки и того, насколько широко планируете использовать фирменный знак.
+        </div>
+      </div>
+
+      <div class="packages reveal">
+        <article class="package">
+          <div class="tag">Базовый</div>
+          <h3>Старт</h3>
+          <div class="price">18 000 <small>₽</small></div>
+          <div class="package-desc">
+            Оптимален для небольшого бизнеса, когда нужен аккуратный и понятный логотип с базовой проработкой.
+          </div>
+          <ul class="features">
+            <li>Анализ брифа и разработка концепции</li>
+            <li>2 варианта логотипа на выбор</li>
+            <li>2 раунда правок</li>
+            <li>Подготовка финальных файлов для использования</li>
+            <li>Форматы: PNG, JPG, SVG, PDF</li>
+          </ul>
+          <div class="package-footer">
+            <span>Срок: 7–10 дней</span>
+            <span>Для старта бренда</span>
+          </div>
+        </article>
+
+        <article class="package featured">
+          <div class="tag">Рекомендую</div>
+          <h3>Оптимальный</h3>
+          <div class="price">28 000 <small>₽</small></div>
+          <div class="package-desc">
+            Лучший вариант, если логотип должен выглядеть сильнее, работать на разных носителях и иметь более гибкую систему применения.
+          </div>
+          <ul class="features">
+            <li>Анализ брифа и разработка концепции</li>
+            <li>3 варианта логотипа на выбор</li>
+            <li>3 раунда правок</li>
+            <li>Подбор типографики и более точная визуальная настройка</li>
+            <li>Адаптация логотипа для вывески и сайта</li>
+            <li>Форматы: PNG, JPG, SVG, PDF, AI / EPS</li>
+          </ul>
+          <div class="package-footer">
+            <span>Срок: 7–12 дней</span>
+            <span>Самый сбалансированный пакет</span>
+          </div>
+        </article>
+
+        <article class="package">
+          <div class="tag">Расширенный</div>
+          <h3>Бренд-уровень</h3>
+          <div class="price">40 000 <small>₽</small></div>
+          <div class="package-desc">
+            Подходит, если логотип нужен как часть более сильного и цельного визуального образа бизнеса.
+          </div>
+          <ul class="features">
+            <li>Глубокая проработка концепции</li>
+            <li>4 варианта логотипа</li>
+            <li>Правки в рамках выбранной концепции</li>
+            <li>Вертикальная и горизонтальная версии логотипа</li>
+            <li>Иконка для сайта и соцсетей</li>
+            <li>Подбор фирменных цветов и шрифтов</li>
+            <li>Мини-айдентика для базового старта бренда</li>
+          </ul>
+          <div class="package-footer">
+            <span>Срок: 10–14 дней</span>
+            <span>Для активного развития бренда</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head">
+        <div>
+          <h2>Как строится работа</h2>
+        </div>
+        <div class="section-sub">
+          Процесс выстроен так, чтобы клиенту было понятно движение проекта на каждом этапе — от анализа задачи до передачи итоговых файлов.
+        </div>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>Анализ брифа</h4>
+          <p>Изучение задачи, целей бизнеса, аудитории и среды использования логотипа.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>Разработка концепций</h4>
+          <p>Поиск визуального направления и создание нескольких вариантов решения.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>Презентация</h4>
+          <p>Показ вариантов с пояснением логики, чтобы выбор был осознанным.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h4>Доработка</h4>
+          <p>Корректировки выбранного направления и доведение логотипа до финала.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <h4>Передача файлов</h4>
+          <p>Подготовка итогового пакета файлов для печати, вывески и digital-использования.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="terms">
+      <div class="section-head">
+        <div>
+          <h2>Условия сотрудничества</h2>
+        </div>
+        <div class="section-sub">
+          Прозрачные и понятные условия позволяют спокойно и последовательно двигаться по проекту без лишних согласований и недопонимания.
+        </div>
+      </div>
+
+      <div class="terms reveal">
+        <div class="section-card">
+          <strong>Оплата</strong>
+          <p>Предоплата 50% перед началом работы. Оставшиеся 50% — после утверждения финального логотипа и перед передачей итоговых файлов.</p>
+        </div>
+        <div class="section-card">
+          <strong>Коммуникация</strong>
+          <p>Все обсуждения и согласования удобно вести через Telegram или по электронной почте.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="cta-card">
+        <div>
+          <h3>Рекомендация по проекту</h3>
+          <p>
+            С учётом задач вашей студии я рекомендую пакет <strong>«Оптимальный»</strong> за <strong>28 000 ₽</strong>.
+            Он даёт достаточную глубину проработки, несколько сильных вариантов на выбор и удобный набор файлов для дальнейшего использования на вывеске, указателях и сайте.
+          </p>
+        </div>
+        <div class="contact-block">
+          <a class="contact-chip" href="mailto:dmitrybaklu@yandex.ru">dmitrybaklu@yandex.ru</a>
+          
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      Коммерческое предложение подготовлено на основе заполненного клиентского брифа.
+    </footer>
+  </div>
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index * 90, 420)}ms`;
+      observer.observe(el);
+    });
+
+    const packages = document.querySelectorAll('.package');
+    packages.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 24) {
+            document.body.classList.add('scrolled');
+          } else {
+            document.body.classList.remove('scrolled');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+</html>
